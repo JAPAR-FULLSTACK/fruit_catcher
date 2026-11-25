@@ -1,0 +1,15 @@
+{
+  "name": "panen-fruit-catcher",
+  "version": "1.0.0",
+  "description": "PANEN! Fruit Catcher - Game menangkap buah berbasis Canvas",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.3",
+    "vite": "^5.0.10"
+  }
+}
