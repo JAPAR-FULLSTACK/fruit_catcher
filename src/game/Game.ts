@@ -215,23 +215,28 @@ export class Game {
   private handleCatch(fruit: Fruit): void {
     this.player.triggerBounce();
 
-    if (fruit.type === 'rotten') {
-      // Buah busuk: kurangi skor (min 0), tidak kurangi nyawa
-      this.displayedScore = Math.max(0, this.displayedScore - POINTS_ROTTEN_PENALTY);
-      this.audio.playRotten();
-    } else {
-      // Buah normal: tambah skor dan progress
-      this.displayedScore += POINTS_CATCH;
-      this.progressPoints += POINTS_CATCH;
-      this.audio.playCatch();
+if (fruit.type === 'bomb') {
+       // Bomb memberikan poin ganda dan efek visual, biasanya muncul di level lanjutan
+       this.displayedScore += POINTS_CATCH * 2;
+       this.progressPoints += POINTS_CATCH * 2;
+       this.audio.playCatch(); // reuse catch sound for now
+     } else if (fruit.type === 'rotten') {
+       // Buah busuk: kurangi skor (min 0), tidak kurangi nyawa
+       this.displayedScore = Math.max(0, this.displayedScore - POINTS_ROTTEN_PENALTY);
+       this.audio.playRotten();
+     } else {
+       // Buah normal: tambah skor dan progress
+       this.displayedScore += POINTS_CATCH;
+       this.progressPoints += POINTS_CATCH;
+       this.audio.playCatch();
 
-      // Periksa level up
-      const newLevel = Math.floor(this.progressPoints / PROGRESS_PER_LEVEL) + 1;
-      if (newLevel > this.level) {
-        this.levelUp(newLevel);
-        return; // levelUp akan handle callback
-      }
-    }
+       // Periksa level up
+       const newLevel = Math.floor(this.progressPoints / PROGRESS_PER_LEVEL) + 1;
+       if (newLevel > this.level) {
+         this.levelUp(newLevel);
+         return; // levelUp akan handle callback
+       }
+     }
 
     this.callbacks.onScoreUpdate(this.displayedScore);
   }

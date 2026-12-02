@@ -28,17 +28,20 @@ export class Fruit {
     this.wobble = 0;
     this.wobbleSpeed = 2 + Math.random() * 2;
 
-    // Ukuran berdasarkan jenis buah
-    if (type === 'banana') {
-      this.width = 36;
-      this.height = 36;
-    } else if (type === 'grape') {
-      this.width = 34;
-      this.height = 36;
-    } else {
-      this.width = 30;
-      this.height = 30;
-    }
+// Ukuran berdasarkan jenis buah
+   if (type === 'banana') {
+     this.width = 36;
+     this.height = 36;
+   } else if (type === 'grape') {
+     this.width = 34;
+     this.height = 36;
+   } else if (type === 'bomb') {
+     this.width = 40;
+     this.height = 40;
+   } else {
+     this.width = 30;
+     this.height = 30;
+   }
   }
 
   /** Perbarui posisi buah berdasarkan deltaTime */
@@ -67,22 +70,32 @@ export class Fruit {
     ctx.translate(this.x, this.y);
     ctx.rotate(this.rotation);
 
-    switch (this.type) {
-      case 'apple':
-        this.drawApple(ctx);
-        break;
-      case 'orange':
-        this.drawOrange(ctx);
-        break;
-      case 'banana':
-        this.drawBanana(ctx);
-        break;
-      case 'grape':
-        this.drawGrape(ctx);
-        break;
-      case 'rotten':
-        this.drawRotten(ctx);
-        break;
+switch (this.type) {
+       case 'apple':
+         this.drawApple(ctx);
+         break;
+       case 'orange':
+         this.drawOrange(ctx);
+         break;
+       case 'banana':
+         this.drawBanana(ctx);
+         break;
+       case 'grape':
+         this.drawGrape(ctx);
+         break;
+       case 'rotten':
+         this.drawRotten(ctx);
+         break;
+       case 'bomb':
+           // Gambar bomb: lingkaran merah dengan tali lilin
+           const r = 20;
+           ctx.fillStyle = '#FF5252';
+           ctx.beginPath();
+           ctx.arc(0, 0, r, 0, Math.PI * 2);
+           ctx.fill();
+           ctx.fillStyle = '#FFEB3B';
+           ctx.fillRect(-r + 5, -r - 5, r - 10, 5);
+           break;
     }
 
     ctx.restore();

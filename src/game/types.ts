@@ -20,7 +20,7 @@ export type MapTheme =
   | 'sunset';
 
 /** Jenis buah yang dapat jatuh */
-export type FruitType = 'apple' | 'orange' | 'banana' | 'grape' | 'rotten';
+export type FruitType = 'apple' | 'orange' | 'banana' | 'grape' | 'rotten' | 'bomb';
 
 /** Data pemain (keranjang) */
 export interface Player {
